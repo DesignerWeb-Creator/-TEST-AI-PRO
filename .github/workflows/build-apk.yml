@@ -17,14 +17,17 @@ jobs:
           java-version: '17'
 
       - uses: android-actions/setup-android@v3
+        continue-on-error: true
+
+      - name: Accept Android licenses
+        run: yes | sdkmanager --licenses
 
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
       - name: Unpack project
-        run: |
-          unzip -q TEST_AI_PRO_GitHub_build.zip -d project
+        run: unzip -q TEST_AI_PRO_GitHub_build.zip -d project
 
       - name: Build APK
         working-directory: project
